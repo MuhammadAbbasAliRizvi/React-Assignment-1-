@@ -1,13 +1,41 @@
-import { Link } from "react-router-dom";
+// src/components/Navbar.jsx
+import React from 'react';
+import { NavLink } from 'react-router-dom';
 
-function Navbar() {
+export default function Navbar() {
   return (
-    <nav style={{ padding: "10px", background: "#eee" }}>
-      <Link to="/" style={{ margin: "10px" }}>Home</Link>
-      <Link to="/register" style={{ margin: "10px" }}>Register</Link>
-      <Link to="/login" style={{ margin: "10px" }}>Login</Link>
-    </nav>
+    <header className="navbar" role="banner">
+      <a className="brand" href="/" aria-label="Home link">
+        <span className="logo" aria-hidden="true" />
+        <span>WEbster</span>
+      </a>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <div className="nav-links">
+          {/* NavLink uses a function to apply active class (react-router-dom v6) */}
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+          >
+            Home
+          </NavLink>
+
+          <NavLink
+            to="/register"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+          >
+            Register
+          </NavLink>
+
+          <NavLink
+            to="/login"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+          >
+            Login
+          </NavLink>
+        </div>
+      </nav>
+    </header>
   );
 }
-
-export default Navbar;
